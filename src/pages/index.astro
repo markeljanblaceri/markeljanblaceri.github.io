@@ -1,45 +1,133 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PROFILE, LINKS } from "../config";
+import { workingPapers, researchNotes } from "../data/research";
+
+// Short bio shown in the "About" box. Edit freely.
+const bio =
+  "I am a PhD student in Economics at the University of Padova. I work in applied macroeconomics, with a focus on inflation risk: how macroeconomic shocks move the whole distribution of inflation, not just its average. My current research studies geopolitical disruptions to energy supply, the labor market as a source of inflation tail risk, and the identification of monetary and fiscal policy shocks.";
 
 const interests = [
-  "Monetary & fiscal policy shock identification",
-  "Macro-risk and tail behavior",
-  "Heterogeneous transmission of policy shocks",
+  "Inflation risk and macroeconomic tail behavior",
+  "Identification of monetary and fiscal policy shocks",
+  "Heterogeneous transmission of shocks",
 ];
+
+// Papers come from src/data/research.ts (the same list as the Research page).
+const papers = [
+  ...workingPapers.map((p) => ({ ...p, kind: "Working paper" })),
+  ...researchNotes.map((p) => ({ ...p, kind: "Research note" })),
+];
+
+const icons = [
+  { label: "Email", href: `mailto:${PROFILE.email}`, path: '<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2v.5l-8 6.2-8-6.2V6h16zM4 18V9l7.4 5.8c.36.28.86.28 1.22 0L20 9v9H4z"/>' },
+  { label: "ORCID", href: LINKS.orcid, path: '<path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zM7.37 4.38c.53 0 .95.43.95.95s-.42.95-.95.95a.95.95 0 0 1-.95-.95c0-.53.42-.95.95-.95zm-.72 3.04h1.44v10.04H6.65V7.42zm3.56 0h3.9c3.71 0 5.34 2.65 5.34 5.02 0 2.58-2.01 5.03-5.32 5.03h-3.92V7.42zm1.44 1.3v7.44h2.3c3.27 0 4.02-2.48 4.02-3.72 0-2.02-1.28-3.72-4.1-3.72h-2.22z"/>' },
+  { label: "GitHub", href: LINKS.github, path: '<path d="M12.03 2C6.52 2 2.05 6.47 2.05 11.97c0 4.41 2.86 8.15 6.82 9.47.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.65.35-1.09.64-1.33-2.22-.25-4.55-1.11-4.55-4.93 0-1.09.39-1.98 1.02-2.68-.1-.25-.44-1.27.1-2.64 0 0 .84-.27 2.74 1.02a9.6 9.6 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.02 1.59 1.02 2.68 0 3.83-2.33 4.67-4.55 4.92.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A9.98 9.98 0 0 0 22 11.97C22 6.47 17.54 2 12.03 2z"/>' },
+  { label: "LinkedIn", href: LINKS.linkedin, path: '<circle cx="4.98" cy="5.01" r="2.19"/><path d="M9.24 8.86v12.13h3.77v-6c0-1.58.3-3.12 2.26-3.12 1.94 0 1.96 1.81 1.96 3.22V21H21v-6.66c0-3.27-.7-5.78-4.53-5.78-1.83 0-3.06 1-3.57 1.96h-.05V8.86H9.24zm-6.14 0h3.77V21H3.1V8.86z"/>' },
+  { label: "X", href: LINKS.x, path: '<path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/>' },
+];
+const isExternal = (u: string) => u.startsWith("http");
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-10 mt-5">
-    <div class="text-5xl font-bold">{PROFILE.name}</div>
-    <div class="text-2xl py-3 font-semibold opacity-80">{PROFILE.role}, {PROFILE.institution}</div>
-    <div class="py-2 text-lg leading-relaxed">
-      I am a PhD student in Economics at the University of Padova. My research is mainly in
-      applied macroeconomics.
+<BaseLayout sideBarActiveItemID="home" fullWidth>
+  <section class="home-hero">
+    <div class="home-hero-in">
+      <img class="photo" src="/profile.jpg" alt={PROFILE.name} width="156" height="156" />
+      <div>
+        <h1>{PROFILE.name}</h1>
+        <div class="role">{PROFILE.role}<br />{PROFILE.department}, {PROFILE.institution}</div>
+        <div class="btns">
+          <a class="btn-cv" href={PROFILE.cv} target="_blank">CV (PDF)</a>
+          <a class="btn-ghost" href={`mailto:${PROFILE.email}`}>Email me</a>
+        </div>
+        <div class="icons">
+          {icons.map((i) => (
+            <a href={i.href} title={i.label} aria-label={i.label} target={isExternal(i.href) ? "_blank" : undefined}>
+              <svg viewBox="0 0 24 24" set:html={i.path} />
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn" href={PROFILE.cv} target="_blank">Download CV</a>
-      <a class="btn btn-outline" href={`mailto:${PROFILE.email}`}>Get in touch</a>
+  </section>
+
+  <div class="home-body">
+    <div class="cols">
+      <div class="col">
+        <section class="card">
+          <h2>About</h2>
+          <p class="bio">{bio}</p>
+        </section>
+        <section class="card">
+          <h2>Research</h2>
+          <ul class="papers">
+            {papers.map((p) => (
+              <li>
+                <div class="pt">{p.title}</div>
+                <div class="pm">{p.kind}</div>
+                {p.links && p.links.length > 0 && (
+                  <div class="flex flex-wrap gap-x-4 gap-y-1">
+                    {p.links.map((l) => (
+                      <a class="link-blue" href={l.url} target={l.url.startsWith("/data") ? undefined : "_blank"}>{l.label}</a>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <div class="col">
+        <section class="card">
+          <h2>Research interests</h2>
+          <ul class="interests">{interests.map((i) => <li>{i}</li>)}</ul>
+        </section>
+        <section class="card">
+          <h2>Contact</h2>
+          <div class="contact">
+            {PROFILE.department}<br />{PROFILE.institution}<br />{PROFILE.address}<br />
+            <a class="link-blue" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          </div>
+        </section>
+      </div>
     </div>
-  </div>
-
-  <div class="text-3xl w-full font-bold mb-4">Research interests</div>
-  <ul class="list-disc mx-6 mb-10 grid gap-2 text-lg">
-    {interests.map((i) => <li>{i}</li>)}
-  </ul>
-
-  <div class="text-3xl w-full font-bold mb-4">Latest work</div>
-  <div class="mb-10">
-    <a href="/research" class="text-xl font-semibold hover:underline">
-      Geopolitical Disruptions to Russian Oil Supply and the Tails of Euro Area Inflation
-    </a>
-    <div class="mt-1 text-sm"><span class="opacity-75">Working paper</span> · <a class="link-blue" href="/Paper_on_Geopolitical_Russian_Oil_Supply_Disruptions.pdf" target="_blank">Paper</a> · <a class="link-blue" href="/Replication_Files_Oil_GPR.zip">Replication files</a></div>
-  </div>
-
-  <div class="text-3xl w-full font-bold mb-4">Contact</div>
-  <div class="text-lg leading-relaxed">
-    {PROFILE.department}<br />
-    {PROFILE.institution}<br />
-    <a class="link" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
   </div>
 </BaseLayout>
+
+<style>
+  .home-hero { background: #1e3a5f; color: #fff; padding: 12px 0 48px; }
+  .home-hero-in { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 32px; align-items: center; }
+  .photo { width: 156px; height: 156px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 4px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
+  h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .role { color: rgba(255, 255, 255, 0.82); font-size: 1.05rem; line-height: 1.5; }
+  .btns { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btns a { padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .btn-cv { background: #fff; color: #1e3a5f; }
+  .btn-cv:hover { background: #e8edf4; }
+  .btn-ghost { color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+  .icons { margin-top: 14px; display: flex; gap: 14px; }
+  .icons a { color: #fff; opacity: 0.85; display: inline-flex; }
+  .icons a:hover { opacity: 1; }
+  .icons svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .home-body { background: #f6f7f9; padding-bottom: 32px; }
+  .cols { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; transform: translateY(-22px); }
+  .col { display: grid; gap: 24px; align-content: start; }
+  .card { background: #fff; border: 1px solid #e3e5ea; border-radius: 10px; padding: 24px 26px; }
+  .card h2 { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1e3a5f; margin: 0 0 14px; }
+  .bio { font-size: 1.04rem; line-height: 1.7; margin: 0; }
+  .papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .papers li { padding-left: 14px; border-left: 3px solid #1e3a5f; }
+  .pt { font-weight: 600; line-height: 1.35; }
+  .pm { font-size: 0.82rem; color: #7a7f8c; margin: 3px 0 4px; }
+  .interests { margin: 0; padding-left: 18px; line-height: 1.75; list-style: disc; }
+  .contact { line-height: 1.7; color: #4b5060; font-size: 0.95rem; }
+
+  @media (max-width: 760px) {
+    .home-hero-in { flex-direction: column; text-align: center; padding: 0 16px; gap: 16px; }
+    .btns, .icons { justify-content: center; }
+    h1 { font-size: 1.9rem; }
+    .cols { grid-template-columns: 1fr; padding: 0 16px; }
+  }
+</style>

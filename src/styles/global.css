@@ -1,12 +1,9 @@
 .time-line-container>div:last-child .education__time>.education__line {
     display: none;
 }
-/* Sidebar colour: change --sidebar-bg to any colour you like */
-:root { --sidebar-bg: #1e3a5f; --sidebar-text: #f1f5f9; }
-.sidebar-blue { background-color: var(--sidebar-bg); color: var(--sidebar-text); }
-.sidebar-blue .menu li > a:hover { background-color: rgba(255, 255, 255, 0.12); color: var(--sidebar-text); }
-.sidebar-blue .menu li > a.sidebar-active { background-color: rgba(255, 255, 255, 0.2); }
-
 /* Blue text links (paper, replication files) */
 .link-blue { color: #1d4ed8; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 2px; }
 .link-blue:hover { color: #1e40af; }
+
+/* Site font */
+html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }

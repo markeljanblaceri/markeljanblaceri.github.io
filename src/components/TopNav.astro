@@ -1,0 +1,38 @@
+---
+// Navy bar at the top of every page: your name on the left, the sections on the right.
+import { PROFILE, SHOW_DATA_PAGE } from "../config";
+const { active } = Astro.props;
+
+const items = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "research", label: "Research", href: "/research" },
+  ...(SHOW_DATA_PAGE ? [{ id: "data", label: "Data", href: "/data" }] : []),
+  { id: "teaching", label: "Teaching", href: "/teaching" },
+];
+---
+
+<header class="topnav">
+  <div class="topnav-in">
+    <a class="topnav-brand" href="/">{PROFILE.name}</a>
+    <nav aria-label="Sections">
+      {items.map((i) => (
+        <a href={i.href} class={i.id === active ? "on" : ""} aria-current={i.id === active ? "page" : undefined}>{i.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topnav { background: #1e3a5f; color: #fff; }
+  .topnav-in { max-width: 1040px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .topnav-brand { color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a { color: rgba(255, 255, 255, 0.82); text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 0.95rem; }
+  nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+  nav a.on { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  @media (max-width: 640px) {
+    .topnav-in { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; }
+    nav { gap: 2px; margin-left: -9px; }
+    nav a { padding: 6px 9px; font-size: 0.92rem; }
+  }
+</style>

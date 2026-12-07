@@ -12,6 +12,7 @@ export const PROFILE = {
   institution: 'University of Padova',
   department: 'Department of Economics and Management',
   email: 'markeljan.blaceri@phd.unipd.it',
+  address: 'Via del Santo 33, 35123 Padova, Italy',
   cv: '/Curriculum_Vitae.pdf',
 };
 
