@@ -32,7 +32,7 @@ const isExternal = (u: string) => u.startsWith("http");
 <BaseLayout sideBarActiveItemID="home" fullWidth>
   <section class="home-hero">
     <div class="home-hero-in">
-      <img class="photo" src="/profile.jpg" alt={PROFILE.name} width="156" height="156" />
+      <img class="photo" src="/profile.jpg" alt={PROFILE.name} width="220" height="220" />
       <div>
         <h1>{PROFILE.name}</h1>
         <div class="role">{PROFILE.role}<br />{PROFILE.department}, {PROFILE.institution}</div>
@@ -96,8 +96,8 @@ const isExternal = (u: string) => u.startsWith("http");
 
 <style>
   .home-hero { background: #1e3a5f; color: #fff; padding: 12px 0 48px; }
-  .home-hero-in { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 32px; align-items: center; }
-  .photo { width: 156px; height: 156px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 4px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
+  .home-hero-in { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 40px; align-items: center; }
+  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 4px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
   h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
   .role { color: rgba(255, 255, 255, 0.82); font-size: 1.05rem; line-height: 1.5; }
   .btns { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -128,6 +128,7 @@ const isExternal = (u: string) => u.startsWith("http");
     .home-hero-in { flex-direction: column; text-align: center; padding: 0 16px; gap: 16px; }
     .btns, .icons { justify-content: center; }
     h1 { font-size: 1.9rem; }
+    .photo { width: 180px; height: 180px; }
     .cols { grid-template-columns: 1fr; padding: 0 16px; }
   }
 </style>
