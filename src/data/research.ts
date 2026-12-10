@@ -24,6 +24,16 @@ export const workingPapers: Paper[] = [
 
 export const researchNotes: Paper[] = [
   {
+    title: "A Monthly Index of U.S. Supply Shocks",
+    abstract:
+      "This note constructs a monthly index of supply shocks for the United States from January 1960 to December 2025. The index is the monthly counterpart of the quarterly measure of Benigno and Eggertsson (2023), the first principal component of three relative-price proxies. It is estimated with a mixed-frequency dynamic factor model that combines two monthly proxies based on consumer prices with a quarterly proxy based on national-accounts deflators. Positive values correspond to adverse supply shocks.",
+    links: [
+      { label: "Paper", url: "/A_Monthly_Index_of_US_Supply_Shocks.pdf" },
+      { label: "Data", url: "/data/#supply-shocks" },
+      { label: "Replication files", url: "/Supply_Shock_Index_Replication.zip" },
+    ],
+  },
+  {
     title: "Fiscal Information in Monetary Surprises",
     coauthors: "",
     abstract:

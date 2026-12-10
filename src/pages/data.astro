@@ -6,6 +6,7 @@ import mpData from "../data/charts/monetary_policy.json";
 import fgData from "../data/charts/fiscal_forni_gambetti.json";
 import riccoData from "../data/charts/fiscal_ricco.json";
 import rrData from "../data/charts/romer_romer.json";
+import supplyData from "../data/charts/supply_shocks.json";
 
 // ---- charts (data come from scripts/make_data_figures.py) ----
 const BLUE = "#000066", ORANGE = "#FF6600"; // c_iv = [0 0 0.4], c_raw = [1 0.4 0]
@@ -34,6 +35,16 @@ const rrChart = {
   t: rrData.t, x: rrData.x, xMin: 1968.5, xMax: 2021.4, decimals: 2,
   views: [{ key: "rr", kind: "bar" as const, series: [{ name: "Romer and Romer shock", color: BLUE, values: rrData.cols["rr_monthly"] }] }],
   caption: "Monthly. Hover over or tap the chart to see the values.",
+};
+const supplyChart = {
+  t: supplyData.t, x: supplyData.x, xMin: 1959.5, xMax: 2026.5, decimals: 2,
+  controls: [{ options: [{ key: "filtered", label: "Filtered" }, { key: "smoothed", label: "Smoothed" }] }],
+  defaultView: "filtered",
+  views: [
+    { key: "filtered", kind: "line" as const, series: [{ name: "Filtered index", color: BLUE, values: supplyData.cols["supply_filtered"] }] },
+    { key: "smoothed", kind: "line" as const, series: [{ name: "Smoothed index", color: BLUE, values: supplyData.cols["supply_smoothed"] }] },
+  ],
+  caption: "Monthly, standardized. Positive values are adverse (inflationary) supply shocks. The filtered index is the one to use as a regressor; the smoothed index describes the history of shocks.",
 };
 const fiscalCharts = [
   {
@@ -116,9 +127,22 @@ const datasets: Dataset[] = [
       { label: "Research Note", url: "/data/Fiscal_Proxies.pdf" },
     ],
   },
+  {
+    id: "supply-shocks",
+    name: "Monthly supply-shock index (US)",
+    description:
+      "A monthly index of U.S. supply shocks, the monthly counterpart of the quarterly measure of Benigno and Eggertsson (2023). The construction is explained in the research note.",
+    coverage: "1960M1–2025M12, monthly",
+    charts: [supplyChart],
+    files: [
+      { label: "Excel", url: "/data/supply_shock_index.xlsx" },
+      { label: "Research Note", url: "/A_Monthly_Index_of_US_Supply_Shocks.pdf" },
+      { label: "Replication files", url: "/Supply_Shock_Index_Replication.zip" },
+    ],
+  },
 ];
 
-const lastUpdated = "October 2026";
+const lastUpdated = "December 2026";
 ---
 
 <BaseLayout title="Data | Markeljan Blacëri" sideBarActiveItemID="data" noindex={!SHOW_DATA_PAGE}>

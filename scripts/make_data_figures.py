@@ -117,3 +117,6 @@ def export_monthly_dates(path, sheet, out, k=4):
 # Romer and Romer: the chart shows the monthly sheet (the Excel file also has the meeting-level sheet)
 export_monthly_dates("public/data/RR_shocks.xlsx", "monthly", "src/data/charts/romer_romer.json")
 print("Romer-Romer chart data written")
+
+export_monthly_dates("public/data/supply_shock_index.xlsx", "index", "src/data/charts/supply_shocks.json")
+print("supply-shock chart data written")
