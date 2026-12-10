@@ -17,14 +17,16 @@ export interface Props {
   decimals?: number;
   caption?: string;
   height?: number;
+  width?: number; // drawing width; smaller = larger text (e.g. 420 for a narrow column)
+  xStep?: number; // years between x-axis labels
 }
-const { t, x, views, controls = [], defaultView, xMin, xMax, decimals = 3, caption = "", height = 230 } = Astro.props;
+const { t, x, views, controls = [], defaultView, xMin, xMax, decimals = 3, caption = "", height = 230, width = 820, xStep = 5 } = Astro.props;
 const active = defaultView ?? views[0].key;
 const activeParts = active.split("|");
 
-const W = 820, H = height;
+const W = width, H = height;
 const xt: number[] = [];
-for (let y = Math.ceil(xMin / 5) * 5; y <= xMax; y += 5) xt.push(y);
+for (let y = Math.ceil(xMin / xStep) * xStep; y <= xMax; y += xStep) xt.push(y);
 
 function build(v: View) {
   const m = { top: 12, right: 8, bottom: 34, left: v.yLabel ? 86 : 66 };
@@ -76,7 +78,7 @@ function build(v: View) {
 const built = views.map((v) => ({ v, g: build(v) }));
 ---
 
-<figure class="viz-chart mt-3" data-decimals={decimals}>
+<figure class={`viz-chart mt-3${width < 600 ? " viz-compact" : ""}`} data-decimals={decimals}>
   {controls.length > 0 && (
     <div class="flex flex-wrap gap-x-4 gap-y-2 mb-2">
       {controls.map((c, ci) => (
@@ -151,6 +153,7 @@ const built = views.map((v) => ({ v, g: build(v) }));
   .viz-tip .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
   @media (max-width: 640px) {
     .viz-tick { font-size: 24px; }
+    .viz-compact .viz-tick { font-size: 12px; }
   }
 </style>
 

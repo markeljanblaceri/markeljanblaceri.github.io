@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PROFILE, LINKS } from "../config";
 import { workingPapers, researchNotes } from "../data/research";
+import DataChart from "../components/charts/DataChart.astro";
+import supplyData from "../data/charts/supply_shocks.json";
 
 // Short bio shown in the "About" box. Edit freely.
 const bio =
@@ -26,6 +28,11 @@ const icons = [
   { label: "LinkedIn", href: LINKS.linkedin, path: '<circle cx="4.98" cy="5.01" r="2.19"/><path d="M9.24 8.86v12.13h3.77v-6c0-1.58.3-3.12 2.26-3.12 1.94 0 1.96 1.81 1.96 3.22V21H21v-6.66c0-3.27-.7-5.78-4.53-5.78-1.83 0-3.06 1-3.57 1.96h-.05V8.86H9.24zm-6.14 0h3.77V21H3.1V8.86z"/>' },
   { label: "X", href: LINKS.x, path: '<path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/>' },
 ];
+// Small chart under Contact (same data as the Data page).
+const supply = {
+  t: supplyData.t, x: supplyData.x, xMin: 1959.5, xMax: 2026.5, decimals: 2, width: 330, height: 200, xStep: 20,
+  views: [{ key: "f", kind: "line" as const, series: [{ name: "Supply-shock index", color: "#000066", values: supplyData.cols["supply_filtered"] }] }],
+};
 const isExternal = (u: string) => u.startsWith("http");
 ---
 
@@ -89,6 +96,13 @@ const isExternal = (u: string) => u.startsWith("http");
             <a class="link-blue" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           </div>
         </section>
+        <section class="card">
+          <h2>Data</h2>
+          <div class="text-sm font-semibold">Monthly supply-shock index (US)</div>
+          <div class="chart-wrap"><DataChart {...supply} /></div>
+          <div class="text-xs" style="color:#7a7f8c">Positive values are adverse supply shocks.</div>
+          <a class="link-blue mt-2 inline-block" href="/data/#supply-shocks">More on the Data page</a>
+        </section>
       </div>
     </div>
   </div>
@@ -123,6 +137,7 @@ const isExternal = (u: string) => u.startsWith("http");
   .pm { font-size: 0.82rem; color: #7a7f8c; margin: 3px 0 4px; }
   .interests { margin: 0; padding-left: 18px; line-height: 1.75; list-style: disc; }
   .contact { line-height: 1.7; color: #4b5060; font-size: 0.95rem; }
+  .chart-wrap :global(figure) { margin-top: 4px; }
 
   @media (max-width: 760px) {
     .home-hero-in { flex-direction: column; text-align: center; padding: 0 16px; gap: 16px; }
