@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PROFILE, LINKS } from "../config";
-import { workingPapers, researchNotes } from "../data/research";
+import { workingPapers } from "../data/research";
 import DataChart from "../components/charts/DataChart.astro";
 import supplyData from "../data/charts/supply_shocks.json";
 
@@ -15,11 +15,16 @@ const interests = [
   "Heterogeneous transmission of shocks",
 ];
 
-// Papers come from src/data/research.ts (the same list as the Research page).
-const papers = [
-  ...workingPapers.map((p) => ({ ...p, kind: "Working paper" })),
-  ...researchNotes.map((p) => ({ ...p, kind: "Research note" })),
-];
+// Featured paper on the Home page. Title and links come from src/data/research.ts;
+// to feature another paper, change the title below and the figure/summary.
+const featured = {
+  ...workingPapers.find((p) => p.title.startsWith("Geopolitical Disruptions to Russian Oil Supply"))!,
+  summary:
+    "Geopolitical disruptions to Russian oil supply first raise upside inflation risk in the euro area and then shift the whole distribution upward. The effects are larger where reliance on Russian energy was higher, and nonlinear: small disruptions are disinflationary, while large ones, as in 2022, have effects far more than proportional to their size.",
+  figure: "/featured_oil_subsamples.png",
+  caption:
+    "Responses of the 10th, 50th and 90th percentiles of euro area inflation to an oil supply disruption, in percentage points, over 24 months. Full sample and samples ending in 2021 and 2019.",
+};
 
 const icons = [
   { label: "Email", href: `mailto:${PROFILE.email}`, path: '<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2v.5l-8 6.2-8-6.2V6h16zM4 18V9l7.4 5.8c.36.28.86.28 1.22 0L20 9v9H4z"/>' },
@@ -60,50 +65,46 @@ const isExternal = (u: string) => u.startsWith("http");
 
   <div class="home-body">
     <div class="cols">
-      <div class="col">
-        <section class="card">
-          <h2>About</h2>
-          <p class="bio">{bio}</p>
-        </section>
-        <section class="card">
-          <h2>Research</h2>
-          <ul class="papers">
-            {papers.map((p) => (
-              <li>
-                <div class="pt">{p.title}</div>
-                <div class="pm">{p.kind}</div>
-                {p.links && p.links.length > 0 && (
-                  <div class="flex flex-wrap gap-x-4 gap-y-1">
-                    {p.links.map((l) => (
-                      <a class="link-blue" href={l.url} target={l.url.startsWith("/data") ? undefined : "_blank"}>{l.label}</a>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-      <div class="col">
-        <section class="card">
-          <h2>Research interests</h2>
-          <ul class="interests">{interests.map((i) => <li>{i}</li>)}</ul>
-        </section>
-        <section class="card">
-          <h2>Contact</h2>
-          <div class="contact">
-            {PROFILE.department}<br />{PROFILE.institution}<br />{PROFILE.address}<br />
-            <a class="link-blue" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          </div>
-        </section>
-        <section class="card">
-          <h2>Data</h2>
-          <div class="text-sm font-semibold">Monthly supply-shock index (US)</div>
-          <div class="chart-wrap"><DataChart {...supply} /></div>
-          <div class="text-xs" style="color:#7a7f8c">Positive values are adverse supply shocks.</div>
-          <a class="link-blue mt-2 inline-block" href="/data/#supply-shocks">More on the Data page</a>
-        </section>
-      </div>
+      <section class="card">
+        <h2>About</h2>
+        <p class="bio">{bio}</p>
+      </section>
+      <section class="card">
+        <h2>Research interests</h2>
+        <ul class="interests">{interests.map((i) => <li>{i}</li>)}</ul>
+      </section>
+      <section class="card wide">
+        <h2>Research</h2>
+        <div class="pt featured-title">{featured.title}</div>
+        <div class="pm">Working paper</div>
+        <p class="featured-summary">{featured.summary}</p>
+        <div class="featured-fig">
+          <a href={featured.figure} target="_blank" title="Open the figure at full size">
+            <img src={featured.figure} alt={featured.caption} width="1719" height="532" loading="lazy" />
+          </a>
+          <div class="featured-cap">{featured.caption}</div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3">
+          {featured.links?.map((l) => (
+            <a class="link-blue" href={l.url} target="_blank">{l.label}</a>
+          ))}
+          <a class="link-blue" href="/research">All research →</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Contact</h2>
+        <div class="contact">
+          {PROFILE.department}<br />{PROFILE.institution}<br />{PROFILE.address}<br />
+          <a class="link-blue" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Data</h2>
+        <div class="text-sm font-semibold">Monthly supply-shock index (US)</div>
+        <div class="chart-wrap"><DataChart {...supply} /></div>
+        <div class="text-xs" style="color:#7a7f8c">Positive values are adverse supply shocks.</div>
+        <a class="link-blue mt-2 inline-block" href="/data/#supply-shocks">More on the Data page</a>
+      </section>
     </div>
   </div>
 </BaseLayout>
@@ -126,8 +127,9 @@ const isExternal = (u: string) => u.startsWith("http");
   .icons svg { width: 20px; height: 20px; fill: currentColor; }
 
   .home-body { background: #f6f7f9; padding-bottom: 32px; }
-  .cols { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; transform: translateY(-22px); }
-  .col { display: grid; gap: 24px; align-content: start; }
+  .cols { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; transform: translateY(-22px); }
+  .cols > .card:nth-child(-n+2) { align-self: stretch; }
+  .card.wide { grid-column: 1 / -1; }
   .card { background: #fff; border: 1px solid #e3e5ea; border-radius: 10px; padding: 24px 26px; }
   .card h2 { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1e3a5f; margin: 0 0 14px; }
   .bio { font-size: 1.04rem; line-height: 1.7; margin: 0; }
@@ -135,9 +137,15 @@ const isExternal = (u: string) => u.startsWith("http");
   .papers li { padding-left: 14px; border-left: 3px solid #1e3a5f; }
   .pt { font-weight: 600; line-height: 1.35; }
   .pm { font-size: 0.82rem; color: #7a7f8c; margin: 3px 0 4px; }
+  .featured-title { font-size: 1.12rem; }
+  .featured-summary { font-size: 0.98rem; line-height: 1.65; margin: 10px 0 14px; }
+  .featured-fig { display: block; }
+  .featured-fig img { width: 100%; height: auto; display: block; border: 1px solid #eef0f3; border-radius: 6px; }
+  .featured-cap { font-size: 0.78rem; color: #7a7f8c; margin-top: 6px; line-height: 1.45; }
   .interests { margin: 0; padding-left: 18px; line-height: 1.75; list-style: disc; }
   .contact { line-height: 1.7; color: #4b5060; font-size: 0.95rem; }
   .chart-wrap :global(figure) { margin-top: 4px; }
+  .card.wide .featured-summary { max-width: 780px; }
 
   @media (max-width: 760px) {
     .home-hero-in { flex-direction: column; text-align: center; padding: 0 16px; gap: 16px; }
