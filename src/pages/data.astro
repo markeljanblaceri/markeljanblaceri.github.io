@@ -8,7 +8,7 @@ import riccoData from "../data/charts/fiscal_ricco.json";
 import rrData from "../data/charts/romer_romer.json";
 
 // ---- charts (data come from scripts/make_data_figures.py) ----
-const BLUE = "#2a78d6", ORANGE = "#eb6834";
+const BLUE = "#000066", ORANGE = "#FF6600"; // c_iv = [0 0 0.4], c_raw = [1 0.4 0]
 const AGGS = [{ key: "mean", label: "Mean" }, { key: "median", label: "Median" }];
 type Src = { t: string[]; x: number[]; cols: Record<string, (number | null)[]> };
 // one bar view per (measure, mean/median); `col` maps a measure key to its Excel column prefix

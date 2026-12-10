@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-SURF = "#ffffff"; INK2 = "#52514e"; MUTED = "#8a8984"; GRID = "#ebeae6"; BLUE = "#2a78d6"
+SURF = "#ffffff"; INK2 = "#52514e"; MUTED = "#8a8984"; GRID = "#ebeae6"; BLUE = "#000066"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "svg.fonttype": "none"})
 
 
