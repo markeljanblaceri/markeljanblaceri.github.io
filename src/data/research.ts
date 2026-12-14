@@ -12,13 +12,12 @@ export const workingPapers: Paper[] = [
   {
     title:
       "Geopolitical Disruptions to Russian Oil Supply and the Tails of Euro Area Inflation",
-    series: "Marco Fanno Working Paper No. 341",
     coauthors: "",
     abstract:
       "How do geopolitical disruptions to Russian oil supply affect the distribution of euro area inflation? Using a recent AI-based index of such disruptions in a quantile factor-augmented VAR for 21 member states, I show that disruptions first raise upside inflation risk and then shift the whole distribution upward. The effects are uneven across member states and larger, in percentage points, where reliance on Russian energy was higher. They are also nonlinear: small disruptions are disinflationary, while large ones, as in 2022, have effects far more than proportional to their size. The disruptions that followed the Russian invasion of Ukraine added about two to three percentage points to euro area inflation at the peak.",
     links: [
       { label: "Paper", url: "/Paper_on_Geopolitical_Russian_Oil_Supply_Disruptions.pdf" },
-      { label: "dSEA working paper", url: "https://www.economia.unipd.it/sites/economia.unipd.it/files/20260341.pdf" },
+      { label: "Marco Fanno Working Paper No. 341", url: "https://www.economia.unipd.it/sites/economia.unipd.it/files/20260341.pdf" },
       { label: "Replication files", url: "/Replication_Files_Oil_GPR.zip" },
     ],
   },
