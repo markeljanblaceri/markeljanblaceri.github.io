@@ -76,7 +76,7 @@ const isExternal = (u: string) => u.startsWith("http");
       <section class="card wide">
         <h2>Research</h2>
         <div class="pt featured-title">{featured.title}</div>
-        <div class="pm">Working paper</div>
+        <div class="pm">{featured.series ?? "Working paper"}</div>
         <p class="featured-summary">{featured.summary}</p>
         <div class="featured-fig">
           <a href={featured.figure} target="_blank" title="Open the figure at full size">

@@ -1,6 +1,6 @@
 // Papers shown on the Research page and on the Home page.
-// Add new items at the TOP of each list (newest first). Optional fields: coauthors, abstract, links (label + url).
-export type Paper = { title: string; coauthors?: string; abstract?: string; links?: { label: string; url: string }[] };
+// Add new items at the TOP of each list (newest first). Optional fields: coauthors, series (e.g. a working paper number), abstract, links (label + url).
+export type Paper = { title: string; coauthors?: string; series?: string; abstract?: string; links?: { label: string; url: string }[] };
 
 export const workingPapers: Paper[] = [
   {
@@ -12,6 +12,7 @@ export const workingPapers: Paper[] = [
   {
     title:
       "Geopolitical Disruptions to Russian Oil Supply and the Tails of Euro Area Inflation",
+    series: "Marco Fanno Working Paper No. 341",
     coauthors: "",
     abstract:
       "How do geopolitical disruptions to Russian oil supply affect the distribution of euro area inflation? Using a recent AI-based index of such disruptions in a quantile factor-augmented VAR for 21 member states, I show that disruptions first raise upside inflation risk and then shift the whole distribution upward. The effects are uneven across member states and larger, in percentage points, where reliance on Russian energy was higher. They are also nonlinear: small disruptions are disinflationary, while large ones, as in 2022, have effects far more than proportional to their size. The disruptions that followed the Russian invasion of Ukraine added about two to three percentage points to euro area inflation at the peak.",

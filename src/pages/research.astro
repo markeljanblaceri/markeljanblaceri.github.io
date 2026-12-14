@@ -22,6 +22,7 @@ import { workingPapers, researchNotes, workInProgress } from "../data/research";
             <div class="mb-8">
               <h3 class="text-xl font-semibold leading-snug">{p.title}</h3>
               {p.coauthors && <div class="opacity-75 mt-1">with {p.coauthors}</div>}
+              {p.series && <div class="text-sm opacity-60 mt-1">{p.series}</div>}
               {p.links && p.links.length > 0 && (
                 <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2">
                   {p.links.map((l) => (
