@@ -20,7 +20,7 @@ import { workingPapers, researchNotes, workInProgress, paperUrl, otherLinks } fr
           <div class="text-2xl w-full font-bold mb-5">{sec.heading}</div>
           {sec.items.map((p) => (
             <div class="mb-8">
-              <h3 class="text-[1.05rem] font-semibold leading-snug">
+              <h3 class="text-base font-semibold leading-snug">
                 {paperUrl(p) ? <a class="paper-title" href={paperUrl(p)} target="_blank">{p.title}</a> : p.title}
               </h3>
               {p.coauthors && <div class="opacity-75 mt-1">with {p.coauthors}</div>}
