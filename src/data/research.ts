@@ -48,3 +48,7 @@ export const researchNotes: Paper[] = [
 
 export const workInProgress: Paper[] = [
 ];
+
+// The link labelled "Paper" is used as the link on the title; the other links are shown under it.
+export const paperUrl = (p: Paper) => p.links?.find((l) => l.label === "Paper")?.url;
+export const otherLinks = (p: Paper) => (p.links ?? []).filter((l) => l.label !== "Paper");

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PROFILE, LINKS } from "../config";
-import { workingPapers } from "../data/research";
+import { workingPapers, paperUrl, otherLinks } from "../data/research";
 import DataChart from "../components/charts/DataChart.astro";
 import supplyData from "../data/charts/supply_shocks.json";
 
@@ -75,7 +75,7 @@ const isExternal = (u: string) => u.startsWith("http");
       </section>
       <section class="card wide">
         <h2>Research</h2>
-        <div class="pt featured-title">{featured.title}</div>
+        <div class="pt featured-title"><a class="paper-title" href={paperUrl(featured)} target="_blank">{featured.title}</a></div>
         <div class="pm">{featured.series ?? "Working paper"}</div>
         <p class="featured-summary">{featured.summary}</p>
         <div class="featured-fig">
@@ -85,7 +85,7 @@ const isExternal = (u: string) => u.startsWith("http");
           <div class="featured-cap">{featured.caption}</div>
         </div>
         <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3">
-          {featured.links?.map((l) => (
+          {otherLinks(featured).map((l) => (
             <a class="link-blue" href={l.url} target="_blank">{l.label}</a>
           ))}
           <a class="link-blue" href="/research">All research →</a>

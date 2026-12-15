@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import { workingPapers, researchNotes, workInProgress } from "../data/research";
+import { workingPapers, researchNotes, workInProgress, paperUrl, otherLinks } from "../data/research";
 
 ---
 
@@ -20,12 +20,14 @@ import { workingPapers, researchNotes, workInProgress } from "../data/research";
           <div class="text-2xl w-full font-bold mb-5">{sec.heading}</div>
           {sec.items.map((p) => (
             <div class="mb-8">
-              <h3 class="text-xl font-semibold leading-snug">{p.title}</h3>
+              <h3 class="text-xl font-semibold leading-snug">
+                {paperUrl(p) ? <a class="paper-title" href={paperUrl(p)} target="_blank">{p.title}</a> : p.title}
+              </h3>
               {p.coauthors && <div class="opacity-75 mt-1">with {p.coauthors}</div>}
               {p.series && <div class="text-sm opacity-60 mt-1">{p.series}</div>}
-              {p.links && p.links.length > 0 && (
+              {otherLinks(p).length > 0 && (
                 <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-                  {p.links.map((l) => (
+                  {otherLinks(p).map((l) => (
                     <a class="link-blue" href={l.url} target={l.url.startsWith("/data") ? undefined : "_blank"}>{l.label}</a>
                   ))}
                 </div>

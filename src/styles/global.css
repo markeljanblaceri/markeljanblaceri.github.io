@@ -7,3 +7,7 @@
 
 /* Site font */
 html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* Paper titles that link to the paper */
+.paper-title { color: #1d4ed8; text-decoration: none; }
+.paper-title:hover { color: #1e40af; text-decoration: underline; text-underline-offset: 3px; }
