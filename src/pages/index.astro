@@ -86,9 +86,9 @@ const isExternal = (u: string) => u.startsWith("http");
         </div>
         <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3">
           {otherLinks(featured).map((l) => (
-            <a class="link-blue" href={l.url} target="_blank">{l.label}</a>
+            <a class="paper-link" href={l.url} target="_blank">{l.label}</a>
           ))}
-          <a class="link-blue" href="/research">All research →</a>
+          <a class="paper-link" href="/research">All research →</a>
         </div>
       </section>
       <section class="card">
@@ -137,7 +137,7 @@ const isExternal = (u: string) => u.startsWith("http");
   .papers li { padding-left: 14px; border-left: 3px solid #1e3a5f; }
   .pt { font-weight: 600; line-height: 1.35; }
   .pm { font-size: 0.82rem; color: #7a7f8c; margin: 3px 0 4px; }
-  .featured-title { font-size: 1rem; font-weight: 400; }
+  .featured-title { font-size: 1.0625rem; font-weight: 500; }
   .featured-summary { font-size: 0.98rem; line-height: 1.65; margin: 10px 0 14px; }
   .featured-fig { display: block; }
   .featured-fig img { width: 100%; height: auto; display: block; border: 1px solid #eef0f3; border-radius: 6px; }

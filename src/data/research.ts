@@ -47,6 +47,7 @@ export const researchNotes: Paper[] = [
 ];
 
 export const workInProgress: Paper[] = [
+  { title: "The Transmission of Geopolitical Oil Supply Disruption News" },
 ];
 
 // The link labelled "Paper" is used as the link on the title; the other links are shown under it.
