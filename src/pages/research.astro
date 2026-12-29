@@ -16,7 +16,7 @@ import { workingPapers, researchNotes, workInProgress, paperUrl, otherLinks } fr
     ]
       .filter((sec) => sec.items.length > 0)
       .map((sec, si) => (
-        <section class={si > 0 ? "mt-4" : ""}>
+        <section class={si > 0 ? "mt-9 pt-8 border-t border-[#cfd5dd]" : ""}>
           <div class="text-2xl w-full font-bold mb-5">{sec.heading}</div>
           {sec.items.map((p) => (
             <div class="mb-8">
